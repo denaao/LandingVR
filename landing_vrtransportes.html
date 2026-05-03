@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR Transportes — Transporte Especializado de Equinos</title>
+  <meta name="description" content="Transporte equino com segurança, bem-estar animal e cobertura nacional. Equipe especializada, parceria veterinária e suporte 24h." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --floresta:   #1a2e1f;
+      --sage:       #4a7c59;
+      --sage-lt:    #7faa8b;
+      --fundo:      #D7E7D6;
+      --fundo-md:   #c4d9c3;
+      --ouro:       #8a6a2e;
+      --ouro-lt:    #f0e6d0;
+      --branco:     #ffffff;
+      --texto:      #1c2b20;
+      --texto-lt:   #4e6055;
+      --borda:      #b8ccb7;
+      --radius-sm:  6px;
+      --radius:     12px;
+      --radius-lg:  20px;
+      --shadow-sm:  0 2px 8px rgba(26,46,31,.08);
+      --shadow:     0 8px 32px rgba(26,46,31,.12);
+      --shadow-lg:  0 16px 48px rgba(26,46,31,.16);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Layout ─── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    .section { padding: 96px 0; }
+    .section--white { background: var(--branco); }
+    .section--dark  { background: var(--floresta); }
+    .section--fundo { background: var(--fundo); }
+
+    /* ─── Eyebrow label ─── */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--sage);
+      border-radius: 2px;
+    }
+    .eyebrow--light { color: var(--sage-lt); }
+    .eyebrow--light::before { background: var(--sage-lt); }
+    .eyebrow--gold { color: var(--ouro); }
+    .eyebrow--gold::before { background: var(--ouro); }
+
+    /* ─── Títulos ─── */
+    .titulo-floresta { color: var(--floresta); }
+    .titulo-sage     { color: var(--sage); }
+    .titulo-ouro     { color: var(--ouro); }
+    .titulo-branco   { color: var(--branco); }
+
+    /* ─── Botões ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all .2s ease;
+      letter-spacing: .01em;
+    }
+    .btn-primary {
+      background: var(--floresta);
+      color: var(--branco);
+    }
+    .btn-primary:hover { background: #253d2a; transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn-gold {
+      background: var(--ouro);
+      color: var(--branco);
+    }
+    .btn-gold:hover { background: #7a5c26; transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--branco);
+      border: 1.5px solid rgba(255,255,255,.45);
+    }
+    .btn-outline-white:hover { border-color: var(--branco); background: rgba(255,255,255,.08); }
+    .btn-wpp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25a244;
+      color: var(--branco);
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      transition: all .2s ease;
+    }
+    .btn-wpp:hover { background: #1e8a39; transform: translateY(-1px); box-shadow: var(--shadow); }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--floresta);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--branco);
+      letter-spacing: -.3px;
+    }
+    .nav-logo span { color: #a8c8a4; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--branco); }
+    .nav-links .btn { margin-left: 8px; font-size: .82rem; padding: 10px 20px; }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(to right, rgba(20,36,23,.93) 0%, rgba(20,36,23,.65) 65%, rgba(20,36,23,.3) 100%),
+        url('https://images.unsplash.com/photo-1553284965-5dd5152b8e39?w=1600&q=85') center/cover no-repeat;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      max-width: 620px;
+      margin-left: max(32px, calc((100vw - 1120px)/2));
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--branco);
+      margin-bottom: 24px;
+      line-height: 1.1;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #c8e0c4;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 44px;
+      line-height: 1.75;
+      max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-trust {
+      margin-top: 60px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .trust-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-item-text {}
+    .trust-label  { font-size: .72rem; color: rgba(255,255,255,.45); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+    .trust-value  { font-size: .88rem; font-weight: 600; color: rgba(255,255,255,.9); }
+
+    /* ══════════════════════════════
+       PROPOSTA
+    ══════════════════════════════ */
+    .proposta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .proposta-media {
+      position: relative;
+    }
+    .proposta-media-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: var(--shadow-lg);
+    }
+    .proposta-media-img img { width: 100%; height: 100%; object-fit: cover; }
+    .proposta-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--branco);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 220px;
+    }
+    .proposta-badge-icon {
+      width: 44px; height: 44px;
+      background: var(--fundo);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .proposta-badge-label { font-size: .72rem; color: var(--texto-lt); margin-bottom: 2px; text-transform: uppercase; letter-spacing: .06em; }
+    .proposta-badge-val { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--floresta); }
+    .proposta-content h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 20px;
+    }
+    .proposta-content > p {
+      color: var(--texto-lt);
+      font-size: .98rem;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .93rem;
+      color: var(--texto);
+    }
+    .check-list li .chk {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ══════════════════════════════
+       DIFERENCIAIS
+    ══════════════════════════════ */
+    .dif-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+    .dif-header h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+    .dif-header p { color: rgba(255,255,255,.6); font-size: .96rem; line-height: 1.75; }
+    .dif-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(255,255,255,.06);
+    }
+    .dif-card {
+      background: rgba(255,255,255,.04);
+      padding: 36px 32px;
+      border: 1px solid rgba(255,255,255,.07);
+      transition: background .2s;
+    }
+    .dif-card:hover { background: rgba(255,255,255,.08); }
+    .dif-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.12);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .dif-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--branco);
+      margin-bottom: 10px;
+      letter-spacing: .01em;
+    }
+    .dif-card p { font-size: .87rem; color: rgba(255,255,255,.5); line-height: 1.7; }
+    .dif-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.08);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    /* ══════════════════════════════
+       COMO FUNCIONA
+    ══════════════════════════════ */
+    .como-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      position: relative;
+    }
+    .como-grid::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: var(--borda);
+    }
+    .como-step { position: relative; z-index: 1; }
+    .como-num {
+      width: 48px; height: 48px;
+      background: var(--branco);
+      border: 2px solid var(--borda);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--floresta);
+      margin-bottom: 28px;
+    }
+    .como-step h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--floresta);
+      margin-bottom: 10px;
+    }
+    .como-step p { font-size: .88rem; color: var(--texto-lt); line-height: 1.7; }
+
+    /* ══════════════════════════════
+       SEGMENTOS
+    ══════════════════════════════ */
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .seg-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 2/3;
+      cursor: default;
+    }
+    .seg-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .seg-card:hover img { transform: scale(1.04); }
+    .seg-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,36,23,.92) 0%, rgba(20,36,23,.2) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px 22px;
+    }
+    .seg-tag {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #a8c8a4;
+      margin-bottom: 6px;
+    }
+    .seg-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--branco);
+      margin-bottom: 6px;
+    }
+    .seg-card p { font-size: .78rem; color: rgba(255,255,255,.65); line-height: 1.45; }
+
+    /* ══════════════════════════════
+       NÚMEROS
+    ══════════════════════════════ */
+    .nums-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--borda);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .num-item {
+      background: var(--branco);
+      padding: 44px 36px;
+      text-align: center;
+    }
+    .num-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--floresta);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .num-label {
+      font-size: .82rem;
+      color: var(--texto-lt);
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════
+       DEPOIMENTOS
+    ══════════════════════════════ */
+    .dep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .dep-card {
+      background: var(--branco);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dep-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+    .dep-stars svg { width: 14px; height: 14px; fill: var(--ouro); }
+    .dep-texto {
+      font-size: .92rem;
+      color: var(--texto-lt);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .dep-autor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--fundo-md);
+    }
+    .dep-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--fundo);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--floresta);
+      flex-shrink: 0;
+    }
+    .dep-nome { font-size: .88rem; font-weight: 700; color: var(--texto); }
+    .dep-cargo { font-size: .78rem; color: var(--texto-lt); margin-top: 1px; }
+
+    /* ══════════════════════════════
+       CONTATO
+    ══════════════════════════════ */
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contato-info h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 16px; }
+    .contato-info > p { font-size: .96rem; color: var(--texto-lt); line-height: 1.8; margin-bottom: 40px; }
+    .contato-itens { display: flex; flex-direction: column; gap: 24px; margin-bottom: 36px; }
+    .contato-item { display: flex; align-items: flex-start; gap: 16px; }
+    .contato-item-icon {
+      width: 44px; height: 44px;
+      background: var(--fundo-md);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contato-item-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-lt); margin-bottom: 3px; }
+    .contato-item-val { font-size: .97rem; font-weight: 700; color: var(--texto); }
+
+    /* Formulário */
+    .form-card {
+      background: var(--floresta);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+    }
+    .form-card h3 {
+      font-size: 1.4rem;
+      color: var(--branco);
+      margin-bottom: 6px;
+    }
+    .form-card .form-sub { font-size: .88rem; color: rgba(255,255,255,.5); margin-bottom: 32px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 7px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      font-size: .93rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--branco);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-group select option { background: var(--floresta); color: var(--branco); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(255,255,255,.35);
+      background: rgba(255,255,255,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 88px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-form-submit {
+      width: 100%;
+      margin-top: 8px;
+      background: #a8c8a4;
+      color: var(--floresta);
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      letter-spacing: .01em;
+    }
+    .btn-form-submit:hover { background: #bcd6b8; transform: translateY(-1px); }
+    .form-disclaimer { font-size: .75rem; color: rgba(255,255,255,.3); text-align: center; margin-top: 12px; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: #111a13;
+      padding: 56px 32px 32px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      margin-bottom: 28px;
+    }
+    .footer-brand .nav-logo { font-size: 1.5rem; margin-bottom: 12px; }
+    .footer-brand p { color: rgba(255,255,255,.35); font-size: .83rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 { font-family: 'Inter', sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: .85rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.2); }
+
+    /* ══════════════════════════════
+       FLOAT WPP
+    ══════════════════════════════ */
+    .float-wpp {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      width: 56px; height: 56px;
+      background: #25a244;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,162,68,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .float-wpp:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,162,68,.5); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 960px) {
+      .proposta-grid  { grid-template-columns: 1fr; }
+      .proposta-badge { display: none; }
+      .dif-header     { grid-template-columns: 1fr; gap: 16px; }
+      .dif-grid       { grid-template-columns: 1fr 1fr; }
+      .como-grid      { grid-template-columns: 1fr; gap: 36px; }
+      .como-grid::before { display: none; }
+      .seg-grid       { grid-template-columns: 1fr 1fr; }
+      .nums-grid      { grid-template-columns: 1fr 1fr; }
+      .dep-grid       { grid-template-columns: 1fr; }
+      .contato-grid   { grid-template-columns: 1fr; }
+      .footer-inner   { grid-template-columns: 1fr 1fr; }
+      .nav-links      { display: none; }
+    }
+    @media (max-width: 600px) {
+      .section  { padding: 64px 0; }
+      .container { padding: 0 20px; }
+      .dif-grid { grid-template-columns: 1fr; }
+      .seg-grid { grid-template-columns: 1fr 1fr; }
+      .nums-grid { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAV
+══════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">VR<span>Transportes</span></div>
+    <div class="nav-links">
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#para-quem">Segmentos</a>
+      <a href="#contato" class="btn btn-gold">Solicitar orçamento</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow eyebrow--light">Especialistas em Transporte Equino</div>
+    <h1>
+      Seu cavalo chega<br>
+      <em>em condições<br>de vencer.</em>
+    </h1>
+    <p class="hero-sub">
+      Do haras ao campeonato, transportamos seu equino com rigor técnico, bem-estar animal e cobertura em todo o Brasil.
+    </p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn btn-gold">Solicitar orçamento gratuito</a>
+      <a href="https://wa.me/5519991910520" target="_blank" class="btn btn-outline-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.126.557 4.126 1.532 5.862L0 24l6.324-1.51A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 01-4.98-1.356l-.357-.212-3.752.896.951-3.66-.234-.374A9.769 9.769 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="18" height="18" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="trust-item-text">
+          <div class="trust-label">Suporte</div>
+          <div class="trust-value">24h · 7 dias</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="18" height="18" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="trust-item-text">
+          <div class="trust-label">Cobertura</div>
+          <div class="trust-value">Todo o Brasil</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="18" height="18" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="trust-item-text">
+          <div class="trust-label">Parceria</div>
+          <div class="trust-value">Veterinária</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     PROPOSTA
+══════════════════════════════ -->
+<section class="section section--fundo">
+  <div class="container">
+    <div class="proposta-grid">
+      <div class="proposta-media">
+        <div class="proposta-media-img">
+          <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=900&q=80" alt="Equino em transporte" loading="lazy" />
+        </div>
+        <div class="proposta-badge">
+          <div class="proposta-badge-icon">
+            <svg width="20" height="20" fill="none" stroke="var(--floresta)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="proposta-badge-label">Mais de</div>
+            <div class="proposta-badge-val">20 anos transportando equinos</div>
+          </div>
+        </div>
+      </div>
+      <div class="proposta-content">
+        <div class="eyebrow eyebrow--gold">Por que importa</div>
+        <h2 class="titulo-floresta">Um transporte mal feito custa caro — e não tem conserto.</h2>
+        <p>
+          Cólica por estresse, lesão no desembarque, queda de performance no dia da prova. Esses riscos são reais quando o transporte não é feito por profissionais que entendem de cavalos.
+        </p>
+        <ul class="check-list">
+          <li>
+            <svg class="chk" width="18" height="18" fill="none" stroke="var(--sage)" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Veículos com piso antiderrapante e rampa amortecida
+          </li>
+          <li>
+            <svg class="chk" width="18" height="18" fill="none" stroke="var(--sage)" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Equipe treinada especificamente para manejo equino
+          </li>
+          <li>
+            <svg class="chk" width="18" height="18" fill="none" stroke="var(--sage)" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Monitoramento contínuo durante toda a viagem
+          </li>
+          <li>
+            <svg class="chk" width="18" height="18" fill="none" stroke="var(--sage)" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Orientação e emissão de GTA — documentação em ordem
+          </li>
+          <li>
+            <svg class="chk" width="18" height="18" fill="none" stroke="var(--sage)" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Médico veterinário parceiro disponível em emergências
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     DIFERENCIAIS
+══════════════════════════════ -->
+<section class="section section--dark" id="diferenciais">
+  <div class="container">
+    <div class="dif-header">
+      <div>
+        <div class="eyebrow eyebrow--light">Nossos diferenciais</div>
+        <h2 class="titulo-branco">O que faz a diferença<br>na hora de escolher.</h2>
+      </div>
+      <p>Cada detalhe do transporte é pensado para que seu equino chegue em condições ideais — seja para competir, para reprodução ou para uma nova casa.</p>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg width="20" height="20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <div class="dif-num">01</div>
+        <h3>Cobertura Nacional</h3>
+        <p>Atendemos qualquer destino no Brasil. De haras a haras, de prova a prova — logística completa de ponta a ponta.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg width="20" height="20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="dif-num">02</div>
+        <h3>Equipe Especializada</h3>
+        <p>Nossa equipe é treinada para o manejo específico de cavalos. Sabe como embarcar, posicionar e agir em situações inesperadas.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg width="20" height="20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="dif-num">03</div>
+        <h3>Parceria Veterinária</h3>
+        <p>Trabalhamos com médicos veterinários parceiros. Qualquer sinal de desconforto durante a viagem, a resposta é imediata.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg width="20" height="20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="dif-num">04</div>
+        <h3>Veículos Equipados</h3>
+        <p>Piso antiderrapante, ventilação adequada, rampa amortecida e iluminação. Infraestrutura pensada para o bem-estar animal.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg width="20" height="20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="dif-num">05</div>
+        <h3>Pontualidade Garantida</h3>
+        <p>Campeonatos não esperam. Planejamos a logística com antecedência para que seu animal chegue dentro do prazo, sempre.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg width="20" height="20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="dif-num">06</div>
+        <h3>Suporte 24 horas</h3>
+        <p>Qualquer imprevisto na estrada, nossa equipe resolve. Atendimento de emergência 24h por dia, todos os dias da semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     COMO FUNCIONA
+══════════════════════════════ -->
+<section class="section section--white" id="como-funciona">
+  <div class="container">
+    <div style="text-align:center; max-width:520px; margin: 0 auto 56px;">
+      <div class="eyebrow" style="justify-content:center;">Processo simples</div>
+      <h2 class="titulo-floresta" style="font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:14px;">Três passos até a partida</h2>
+      <p style="color:var(--texto-lt); font-size:.96rem;">Da solicitação ao embarque, tudo planejado para que você não precise se preocupar com nada.</p>
+    </div>
+    <div class="como-grid">
+      <div class="como-step">
+        <div class="como-num">1</div>
+        <h3>Solicite o orçamento</h3>
+        <p>Preencha o formulário ou nos chame pelo WhatsApp com origem, destino, número de animais e data. Respondemos em até 2 horas.</p>
+      </div>
+      <div class="como-step">
+        <div class="como-num">2</div>
+        <h3>Planejamos juntos</h3>
+        <p>Orientamos sobre documentação (GTA), cuidados pré-viagem e definimos o melhor roteiro. Você não precisa entender de burocracia.</p>
+      </div>
+      <div class="como-step">
+        <div class="como-num">3</div>
+        <h3>Seu equino parte com segurança</h3>
+        <p>Embarque assistido, monitoramento durante a viagem e desembarque cuidadoso. Você é informado em cada etapa do trajeto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SEGMENTOS
+══════════════════════════════ -->
+<section class="section section--fundo" id="para-quem">
+  <div class="container">
+    <div style="margin-bottom:48px;">
+      <div class="eyebrow">Para quem é</div>
+      <h2 class="titulo-floresta" style="font-size:clamp(1.8rem,3vw,2.4rem); max-width:480px;">Atendemos todo o universo equino.</h2>
+    </div>
+    <div class="seg-grid">
+      <div class="seg-card">
+        <img src="https://images.unsplash.com/photo-1534307671554-9a6d81f4d629?w=600&q=75" alt="Esporte Equestre" loading="lazy" />
+        <div class="seg-overlay">
+          <div class="seg-tag">Esporte</div>
+          <h3>Esporte Equestre</h3>
+          <p>Salto, adestramento e CCE. Seu cavalo chega descansado e pronto para competir.</p>
+        </div>
+      </div>
+      <div class="seg-card">
+        <img src="https://images.unsplash.com/photo-1553284965-5dd5152b8e39?w=600&q=75" alt="Haras e Reprodução" loading="lazy" />
+        <div class="seg-overlay">
+          <div class="seg-tag">Criação</div>
+          <h3>Haras e Reprodução</h3>
+          <p>Garanhões, éguas e potros transferidos com máxima segurança entre haras.</p>
+        </div>
+      </div>
+      <div class="seg-card">
+        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=75" alt="Rodeio e Vaquejada" loading="lazy" />
+        <div class="seg-overlay">
+          <div class="seg-tag">Tradição</div>
+          <h3>Rodeio e Vaquejada</h3>
+          <p>Calendário intenso? Cuidamos da logística para que você foque no resultado.</p>
+        </div>
+      </div>
+      <div class="seg-card">
+        <img src="https://images.unsplash.com/photo-1560707303-4e980ce876ad?w=600&q=75" alt="Clínicas e Proprietários" loading="lazy" />
+        <div class="seg-overlay">
+          <div class="seg-tag">Saúde</div>
+          <h3>Remoção Veterinária</h3>
+          <p>Remoção para tratamento, cirurgia ou alta hospitalar — quando cada hora importa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     NÚMEROS
+══════════════════════════════ -->
+<section class="section--fundo" style="padding: 0 0 96px;">
+  <div class="container">
+    <div class="nums-grid">
+      <div class="num-item">
+        <div class="num-val">+20</div>
+        <div class="num-label">anos transportando<br>equinos no Brasil</div>
+      </div>
+      <div class="num-item">
+        <div class="num-val">26</div>
+        <div class="num-label">estados<br>atendidos</div>
+      </div>
+      <div class="num-item">
+        <div class="num-val">24h</div>
+        <div class="num-label">suporte em estrada<br>todos os dias</div>
+      </div>
+      <div class="num-item">
+        <div class="num-val">100%</div>
+        <div class="num-label">comprometimento com<br>horário marcado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     DEPOIMENTOS
+══════════════════════════════ -->
+<section class="section section--white">
+  <div class="container">
+    <div style="text-align:center; max-width:520px; margin: 0 auto 52px;">
+      <div class="eyebrow" style="justify-content:center;">Quem confia na VR</div>
+      <h2 class="titulo-floresta" style="font-size:clamp(1.8rem,3vw,2.4rem);">O que nossos clientes dizem</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div>
+          <div class="dep-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="dep-texto">"Meu Mangalarga foi transportado do interior de SP para o RS para uma prova importante. Chegou calmo, hidratado e competiu no dia seguinte. Serviço de altíssimo nível."</p>
+        </div>
+        <div class="dep-autor">
+          <div class="dep-avatar">RC</div>
+          <div>
+            <div class="dep-nome">Roberto C.</div>
+            <div class="dep-cargo">Proprietário de haras · São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div>
+          <div class="dep-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="dep-texto">"A equipe orientou sobre toda a documentação antes mesmo de eu perguntar. Pontualidade impecável e a égua chegou em perfeitas condições para a reprodução."</p>
+        </div>
+        <div class="dep-autor">
+          <div class="dep-avatar">AM</div>
+          <div>
+            <div class="dep-nome">Ana M.</div>
+            <div class="dep-cargo">Criadora de Quarto de Milha · Goiás</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div>
+          <div class="dep-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="dep-texto">"Uso a VR para todos os eventos do calendário de vaquejada. Mais de 30 transportes sem nenhum problema. Profissionalismo do começo ao fim."</p>
+        </div>
+        <div class="dep-autor">
+          <div class="dep-avatar">FS</div>
+          <div>
+            <div class="dep-nome">Fernando S.</div>
+            <div class="dep-cargo">Atleta de Vaquejada · Ceará</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     CONTATO
+══════════════════════════════ -->
+<section class="section section--fundo" id="contato">
+  <div class="container">
+    <div class="contato-grid">
+      <div class="contato-info">
+        <div class="eyebrow eyebrow--gold">Fale conosco</div>
+        <h2 class="titulo-floresta">Solicite seu<br>orçamento.</h2>
+        <p>Preencha o formulário ou nos chame diretamente. Respondemos com agilidade e sem enrolação.</p>
+        <div class="contato-itens">
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="18" height="18" fill="none" stroke="var(--floresta)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.93 1.18 2 2 0 012.92 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contato-item-label">WhatsApp</div>
+              <div class="contato-item-val">(19) 9191-0520</div>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="18" height="18" fill="none" stroke="var(--floresta)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.93 1.18 2 2 0 012.92 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contato-item-label">Telefone Fixo</div>
+              <div class="contato-item-val">(19) 3212-3833</div>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="18" height="18" fill="none" stroke="var(--floresta)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contato-item-label">Urgências</div>
+              <div class="contato-item-val">24h · 7 dias por semana</div>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/5519991910520?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20transporte%20de%20equinos." target="_blank" class="btn-wpp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.126.557 4.126 1.532 5.862L0 24l6.324-1.51A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 01-4.98-1.356l-.357-.212-3.752.896.951-3.66-.234-.374A9.769 9.769 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+          Chamar no WhatsApp
+        </a>
+      </div>
+
+      <div class="form-card">
+        <h3>Solicitar orçamento</h3>
+        <p class="form-sub">Sem compromisso. Resposta em até 2 horas.</p>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp</label>
+              <input type="tel" placeholder="(00) 00000-0000" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Origem</label>
+              <input type="text" placeholder="Cidade · Estado" required />
+            </div>
+            <div class="form-group">
+              <label>Destino</label>
+              <input type="text" placeholder="Cidade · Estado" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nº de animais</label>
+              <select>
+                <option>1 animal</option>
+                <option>2 animais</option>
+                <option>3 animais</option>
+                <option>4 ou mais</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tipo de transporte</label>
+              <select>
+                <option>Competição / Evento</option>
+                <option>Haras / Reprodução</option>
+                <option>Compra e venda</option>
+                <option>Tratamento veterinário</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Informações adicionais</label>
+            <textarea placeholder="Data desejada, raça, cuidados especiais..."></textarea>
+          </div>
+          <button type="submit" class="btn-form-submit">Solicitar orçamento gratuito →</button>
+          <p class="form-disclaimer">Seus dados não são compartilhados com terceiros.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">VR<span>Transportes</span></div>
+      <p>Transporte equino especializado com cobertura nacional, equipe técnica e compromisso com o bem-estar animal.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#para-quem">Segmentos</a></li>
+        <li><a href="#contato">Orçamento</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+5519991910520">(19) 9191-0520</a></li>
+        <li><a href="tel:+551932123833">(19) 3212-3833</a></li>
+        <li><a href="mailto:contato@vrtransportes.com.br">contato@vrtransportes.com.br</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 VR Transportes · Todos os direitos reservados</p>
+    <p>Interior de São Paulo · Atendimento nacional</p>
+  </div>
+</footer>
+
+<!-- Botão flutuante WhatsApp -->
+<a href="https://wa.me/5519991910520?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20transporte%20de%20equinos." target="_blank" class="float-wpp" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.126.557 4.126 1.532 5.862L0 24l6.324-1.51A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 01-4.98-1.356l-.357-.212-3.752.896.951-3.66-.234-.374A9.769 9.769 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+</a>
+
+</body>
+</html>
